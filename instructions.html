@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Guide – Dynamic Schema Generator for Squarespace</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            max-width: 820px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #fff;
+        }
+        h1 { font-size: 2rem; margin-bottom: 0.2em; color: #111; }
+        h2 { font-size: 1.5rem; margin-top: 2em; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
+        h3 { font-size: 1.1rem; margin-top: 1.5em; color: #444; }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        .note {
+            background: #fff8e0;
+            border-left: 4px solid #f0c040;
+            padding: 12px 15px;
+            margin: 1em 0;
+            border-radius: 4px;
+        }
+        .step {
+            margin-bottom: 2em;
+        }
+        .step p {
+            margin: 0.4em 0;
+        }
+        ul { padding-left: 1.5em; }
+        .highlight {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 12px 15px;
+            margin: 1em 0;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5em 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #f5f5f5;
+        }
+
+        .config-builder {
+            background: #f5f7fa;
+            border: 1px solid #dde2e8;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 1.5em 0;
+        }
+        .config-builder h3 { margin-top: 0; }
+        .builder-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+        }
+        .builder-field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .builder-field label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #444;
+        }
+        .builder-field label small {
+            font-weight: 400;
+            color: #888;
+        }
+        .builder-field input,
+        .builder-field select {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+        .builder-field input:focus,
+        .builder-field select:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 0 2px rgba(33,150,243,0.15);
+        }
+        .builder-field input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .builder-field .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .builder-full {
+            grid-column: 1 / -1;
+        }
+        .builder-output {
+            margin-top: 16px;
+        }
+        .builder-output pre {
+            margin: 8px 0 0;
+            position: relative;
+        }
+        .builder-output pre code {
+            white-space: pre-wrap;
+        }
+        .copy-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            background: #2196F3;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #1976D2; }
+        .copy-btn:active { background: #1565C0; }
+        .copy-btn.copied { background: #43A047; }
+        .builder-hint {
+            font-size: 0.78rem;
+            color: #888;
+            margin: 4px 0 0;
+        }
+        .builder-section {
+            grid-column: 1 / -1;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #555;
+            border-bottom: 1px solid #dde2e8;
+            padding: 8px 0 4px;
+            margin-top: 8px;
+        }
+        .repeat-row {
+            display: contents;
+        }
+        .repeat-row .builder-field input {
+            border-color: #d0d5dd;
+        }
+        .row-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .btn-add {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+            background: #43A047;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-add:hover { background: #388E3C; }
+        .btn-remove {
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #c0392b;
+            background: #fdf0ef;
+            border: 1px solid #e8c4c0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-remove:hover { background: #fbe4e2; }
+
+        @media (max-width: 600px) {
+            .builder-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Dynamic Schema Generator for Squarespace</h1>
+    <p>Automatically injects structured data (JSON-LD) into your Squarespace pages — Organization, LocalBusiness, WebSite, BlogPosting, BreadcrumbList, AboutPage, ContactPage, Service, and TeamPage schemas.</p>
+
+    <div class="note">
+        <strong>Version 1.1</strong> | Last updated: June 2026<br>
+        Works with Squarespace 7.0 (Brine) and 7.1 (all templates). No jQuery or external dependencies.
+    </div>
+
+    <h2>Installation</h2>
+
+    <div class="step">
+        <h3>1. Upload the script</h3>
+        <p>Go to <strong>Website</strong> → <strong>Website Tools</strong> → <strong>Custom Files</strong>.</p>
+        <p>Click <strong>Add File</strong> and upload <code>schema-generator.min.js</code>.</p>
+        <p>Copy the URL Squarespace generates — you'll need it in step 2.</p>
+        <div class="highlight">
+            <strong>Example URL:</strong><br>
+            <code>https://static1.squarespace.com/static/abc123/t/xyz789/schema-generator.min.js</code>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>2. Paste config + script into Footer Code Injection</h3>
+        <p>Go to <strong>Settings</strong> → <strong>Developer Tools</strong> → <strong>Code Injection</strong> → <strong>Footer</strong>.</p>
+        <div class="highlight">
+            <strong>Note:</strong> Code Injection requires a Squarespace <strong>Business</strong> or <strong>Commerce</strong> plan. It is not available on the Personal plan.
+        </div>
+        <p>Paste the following (replace placeholders with your details and your file URL):</p>
+        <pre><code>&lt;script&gt;
+window.SchemaConfig = {
+  organization: {
+    name: 'Your Business Name',
+    logo: 'https://yoursite.com/logo.png',
+    phone: '555-000-0000',
+    email: 'hello@yoursite.com',
+    address: {
+      street: '123 Main St',
+      city: 'Anytown',
+      state: 'CA',
+      zip: '90210',
+      country: 'US'
+    },
+    social: ['https://twitter.com/yourhandle', 'https://linkedin.com/company/yourhandle']
+  },
+  blogSlug: '/blog/', /* Helps the script find your blog faster */
+  services: [
+    { name: 'Web Design', description: 'Custom Squarespace websites.' },
+    { name: 'SEO', description: 'Search engine optimization.' }
+  ],
+  team: [
+    { name: 'Jane Doe', jobTitle: 'CEO' }
+  ]
+};
+&lt;/script&gt;
+
+&lt;script src="https://static1.squarespace.com/static/abc123/t/xyz789/schema-generator.min.js"&gt;&lt;/script&gt;</code></pre>
+        <p><strong>Save</strong> the changes.</p>
+    </div>
+
+    <div class="step">
+        <h3>3. Verify it's working</h3>
+        <p>Open your browser's developer console (F12) and look for:</p>
+        <p><code>[SQS Schema Generator] Plugin loaded v1.1</code><br>
+        <code>[SQS Schema Generator] Config loaded. Site: https://yoursite.com</code></p>
+        <p>Then run validation in the console:</p>
+        <pre><code>SchemaValidator.validate()</code></pre>
+        <p>You should see a coloured [OK] report for each schema type.</p>
+        <p>For final verification, test your page URL in the <a href="https://search.google.com/test/rich-results" target="_blank">Google Rich Results Test</a> or the <a href="https://validator.schema.org/" target="_blank">Schema Markup Validator</a> to confirm Google can read your structured data.</p>
+    </div>
+
+    <h2>Built-In Schema Validator</h2>
+    <p>Wondering if your schema is working? The plugin includes a built-in validation tool that displays status checks directly in your browser console.</p>
+    <p>Open the console (F12) and run:</p>
+    <pre><code>SchemaValidator.validate()</code></pre>
+    <p>You'll see instant confirmation for every schema type:</p>
+    <pre style="background:#2d2d2d;color:#f8f8f2"><code>[SQS Schema Generator] Validation
+  <span style="color:#4caf50">[OK] LocalBusiness schema found</span>
+  <span style="color:#4caf50">[OK] WebSite schema found</span>
+  <span style="color:#4caf50">[OK] BreadcrumbList schema found</span>
+  <span style="color:#4caf50">[OK] AboutPage schema found</span></code></pre>
+    <p><strong>Quickly verify:</strong> Organization, WebSite, BlogPosting, BreadcrumbList, AboutPage, ContactPage, Service, TeamPage — all at a glance.</p>
+
+    <h2>Config Builder</h2>
+    <p>Fill in your details below. Your config snippet updates in real time — copy and paste it into Footer Code Injection.</p>
+
+    <div class="config-builder" id="configBuilder">
+        <h3>Your Configuration</h3>
+        <div class="builder-grid">
+
+            <div class="builder-full builder-section">Organization / LocalBusiness</div>
+
+            <div class="builder-field">
+                <label>Business name <small>(required)</small></label>
+                <input type="text" id="cfg-orgName" placeholder="Your Business Name">
+            </div>
+
+            <div class="builder-field">
+                <label>Logo URL</label>
+                <input type="text" id="cfg-orgLogo" placeholder="https://yoursite.com/logo.png">
+            </div>
+
+            <div class="builder-field">
+                <label>Phone</label>
+                <input type="text" id="cfg-orgPhone" placeholder="555-000-0000">
+            </div>
+
+            <div class="builder-field">
+                <label>Email</label>
+                <input type="text" id="cfg-orgEmail" placeholder="hello@yoursite.com">
+            </div>
+
+            <div class="builder-field">
+                <label>Street address</label>
+                <input type="text" id="cfg-addrStreet" placeholder="123 Main St">
+            </div>
+
+            <div class="builder-field">
+                <label>City</label>
+                <input type="text" id="cfg-addrCity" placeholder="Anytown">
+            </div>
+
+            <div class="builder-field">
+                <label>State / Region</label>
+                <input type="text" id="cfg-addrState" placeholder="CA">
+            </div>
+
+            <div class="builder-field">
+                <label>Zip / Postal code</label>
+                <input type="text" id="cfg-addrZip" placeholder="90210">
+            </div>
+
+            <div class="builder-field">
+                <label>Country</label>
+                <input type="text" id="cfg-addrCountry" placeholder="US">
+            </div>
+
+            <div class="builder-field builder-full">
+                <label>Social links <small>(comma-separated URLs)</small></label>
+                <input type="text" id="cfg-social" placeholder="https://twitter.com/handle, https://linkedin.com/company/handle">
+            </div>
+
+            <div class="builder-full builder-section">Blog</div>
+
+            <div class="builder-field">
+                <label>Blog slug <small>(leave blank to auto-detect)</small></label>
+                <input type="text" id="cfg-blogSlug" placeholder="/blog/">
+                <p class="builder-hint">Only needed if you have multiple blogs or want to skip auto-detection.</p>
+            </div>
+
+            <div class="builder-full builder-section">Services</div>
+
+            <div id="svc-container">
+                <div class="repeat-row svc-row" data-index="0">
+                    <div class="builder-field">
+                        <label>Service name</label>
+                        <input type="text" class="svc-name" placeholder="Web Design">
+                    </div>
+                    <div class="builder-field">
+                        <label>Description</label>
+                        <input type="text" class="svc-desc" placeholder="Custom Squarespace websites.">
+                    </div>
+                </div>
+                <div class="repeat-row svc-row" data-index="1">
+                    <div class="builder-field">
+                        <label>Service name</label>
+                        <input type="text" class="svc-name" placeholder="SEO">
+                    </div>
+                    <div class="builder-field">
+                        <label>Description</label>
+                        <input type="text" class="svc-desc" placeholder="Search engine optimization.">
+                    </div>
+                </div>
+            </div>
+            <div class="row-actions">
+                <button class="btn-add" type="button" onclick="addServiceRow()">+ Add service</button>
+            </div>
+
+            <div class="builder-full builder-section">Team</div>
+
+            <div id="team-container">
+                <div class="repeat-row team-row" data-index="0">
+                    <div class="builder-field">
+                        <label>Team member name</label>
+                        <input type="text" class="team-name" placeholder="Jane Doe">
+                    </div>
+                    <div class="builder-field">
+                        <label>Job title</label>
+                        <input type="text" class="team-title" placeholder="CEO">
+                    </div>
+                    <div class="builder-field" style="display:flex;flex-direction:row;align-items:end;padding-bottom:3px">
+                        <button class="btn-remove" type="button" onclick="removeTeamRow(this)">X</button>
+                    </div>
+                </div>
+                <div class="repeat-row team-row" data-index="1">
+                    <div class="builder-field">
+                        <label>Team member name</label>
+                        <input type="text" class="team-name" placeholder="John Smith">
+                    </div>
+                    <div class="builder-field">
+                        <label>Job title</label>
+                        <input type="text" class="team-title" placeholder="Lead Designer">
+                    </div>
+                    <div class="builder-field" style="display:flex;flex-direction:row;align-items:end;padding-bottom:3px">
+                        <button class="btn-remove" type="button" onclick="removeTeamRow(this)">X</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row-actions">
+                <button class="btn-add" type="button" onclick="addTeamRow()">+ Add team member</button>
+            </div>
+
+            <div class="builder-full builder-section">Toggles</div>
+
+            <div class="builder-field">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="cfg-enableOrg" checked>
+                    <label for="cfg-enableOrg">Organization / LocalBusiness</label>
+                </div>
+            </div>
+
+            <div class="builder-field">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="cfg-enableWebSite" checked>
+                    <label for="cfg-enableWebSite">WebSite (with search)</label>
+                </div>
+            </div>
+
+            <div class="builder-field">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="cfg-enableArticle" checked>
+                    <label for="cfg-enableArticle">BlogPosting (on blog posts)</label>
+                </div>
+            </div>
+
+            <div class="builder-field">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="cfg-enableBreadcrumb" checked>
+                    <label for="cfg-enableBreadcrumb">BreadcrumbList</label>
+                </div>
+            </div>
+
+            <div class="builder-field">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="cfg-enableAbout" checked>
+                    <label for="cfg-enableAbout">AboutPage</label>
+                </div>
+            </div>
+
+            <div class="builder-field">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="cfg-enableContact" checked>
+                    <label for="cfg-enableContact">ContactPage</label>
+                </div>
+            </div>
+
+            <div class="builder-field">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="cfg-enableService" checked>
+                    <label for="cfg-enableService">Service / ItemList</label>
+                </div>
+            </div>
+
+            <div class="builder-field">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="cfg-enableTeam" checked>
+                    <label for="cfg-enableTeam">TeamPage (ItemList of Person)</label>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="builder-output">
+            <strong>Your config — copy this into Footer Code Injection:</strong>
+            <pre><code id="configOutput"></code></pre>
+            <button class="copy-btn" id="copyBtn">Copy to clipboard</button>
+        </div>
+    </div>
+
+    <h2>Configuration reference</h2>
+    <table>
+        <tr><th>Option</th><th>Type</th><th>Description</th></tr>
+        <tr>
+            <td><code>organization.name</code></td>
+            <td>string</td>
+            <td>Your business name. Required for Organization/LocalBusiness schema.</td>
+        </tr>
+        <tr>
+            <td><code>organization.logo</code></td>
+            <td>string (URL)</td>
+            <td>Logo URL. Included as ImageObject in the organization schema.</td>
+        </tr>
+        <tr>
+            <td><code>organization.phone</code></td>
+            <td>string</td>
+            <td>Business phone number. Triggers LocalBusiness type when combined with an address.</td>
+        </tr>
+        <tr>
+            <td><code>organization.email</code></td>
+            <td>string</td>
+            <td>Business email. Added to ContactPoint.</td>
+        </tr>
+        <tr>
+            <td><code>organization.address</code></td>
+            <td>object</td>
+            <td>Postal address with <code>street</code>, <code>city</code>, <code>state</code>, <code>zip</code>, <code>country</code>.</td>
+        </tr>
+        <tr>
+            <td><code>organization.social</code></td>
+            <td>array of strings</td>
+            <td>Social profile URLs. Added as <code>sameAs</code>.</td>
+        </tr>
+        <tr>
+            <td><code>blogSlug</code></td>
+            <td>string</td>
+            <td>Your blog path (e.g. <code>"/blog/"</code>). Speeds up blog post detection. Auto-detects if left empty.</td>
+        </tr>
+        <tr>
+            <td><code>services</code></td>
+            <td>array of objects</td>
+            <td>List of services with <code>name</code> and optional <code>description</code>. Outputs as ItemList or single Service.</td>
+        </tr>
+        <tr>
+            <td><code>team</code></td>
+            <td>array of objects</td>
+            <td>Team members with <code>name</code>, <code>jobTitle</code>, optional <code>image</code>, <code>url</code>, <code>email</code>. Outputs as ItemList of Person.</td>
+        </tr>
+        <tr>
+            <td><code>enableOrganization</code></td>
+            <td>boolean</td>
+            <td>Enable Organization / LocalBusiness schema (default: <code>true</code>).</td>
+        </tr>
+        <tr>
+            <td><code>enableWebSite</code></td>
+            <td>boolean</td>
+            <td>Enable WebSite schema with search action (default: <code>true</code>).</td>
+        </tr>
+        <tr>
+            <td><code>enableArticle</code></td>
+            <td>boolean</td>
+            <td>Enable BlogPosting schema on blog posts (default: <code>true</code>).</td>
+        </tr>
+        <tr>
+            <td><code>enableBreadcrumb</code></td>
+            <td>boolean</td>
+            <td>Enable BreadcrumbList on non-homepage pages (default: <code>true</code>).</td>
+        </tr>
+        <tr>
+            <td><code>enableAboutSchema</code></td>
+            <td>boolean</td>
+            <td>Enable AboutPage on pages detected as About (default: <code>true</code>).</td>
+        </tr>
+        <tr>
+            <td><code>enableContactSchema</code></td>
+            <td>boolean</td>
+            <td>Enable ContactPage on pages detected as Contact (default: <code>true</code>).</td>
+        </tr>
+        <tr>
+            <td><code>enableServiceSchema</code></td>
+            <td>boolean</td>
+            <td>Enable Service / ItemList schema (default: <code>true</code>).</td>
+        </tr>
+        <tr>
+            <td><code>enableTeamSchema</code></td>
+            <td>boolean</td>
+            <td>Enable TeamPage ItemList schema (default: <code>true</code>).</td>
+        </tr>
+        <tr>
+            <td><code>pageTypes</code></td>
+            <td>object</td>
+            <td>Manually map a path to a schema type. See advanced usage below.</td>
+        </tr>
+        <tr>
+            <td><code>disableOnPaths</code></td>
+            <td>array</td>
+            <td>Paths where the plugin should skip injection (default: <code>["/password", "/404"]</code>).</td>
+        </tr>
+        <tr>
+            <td><code>siteUrl</code></td>
+            <td>string</td>
+            <td>Your website's root URL. If left blank, auto-detected from <code>window.location.origin</code>.</td>
+        </tr>
+    </table>
+
+    <h2>Page auto-detection</h2>
+    <p>The plugin detects which schema to inject using three tiers (each fallback is more lenient):</p>
+    <ol>
+        <li><strong>Manual override</strong> — <code>config.pageTypes</code> maps a specific URL path to a schema type.</li>
+        <li><strong>Title keywords</strong> — Fetches the page title via JSON API and matches against keyword patterns (e.g. "About" → AboutPage, "Contact" → ContactPage, "Services" → Service, "Team" → TeamPage).</li>
+        <li><strong>URL slug</strong> — Guesses the page type from the last URL segment (e.g. <code>/about</code> → AboutPage, <code>/team</code> → TeamPage).</li>
+    </ol>
+
+    <h3>Manual page type override</h3>
+    <p>If auto-detection misclassifies a page, you can force a specific schema type:</p>
+    <pre><code>pageTypes: {
+  '/our-story': { schema: 'AboutPage' },
+  '/get-in-touch': { schema: 'ContactPage' },
+  '/what-we-do': { schema: 'Service', serviceIndex: 0 },
+  '/our-lawyers': { schema: 'TeamPage' }
+}</code></pre>
+    <p>Supported schema values: <code>AboutPage</code>, <code>ContactPage</code>, <code>Service</code>, <code>TeamPage</code>.</p>
+
+    <h2>Validation</h2>
+    <p>Open your browser console and run:</p>
+    <pre><code>SchemaValidator.validate()</code></pre>
+    <p>This prints a coloured report showing which schemas are enabled and whether each one is present on the current page.</p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+        <li><strong>No schemas appear at all:</strong> Check the console for errors. Make sure the script URL is correct and accessible. Verify <code>window.SchemaConfig</code> is defined before the script loads (or use the config builder below — the plugin re-reads config when it runs).</li>
+        <li><strong>Blog posts have no BlogPosting schema:</strong> The plugin detects blog posts using standard Squarespace selectors (<code>#itemPagination</code> for 7.0, <code>.blog-item-title</code> / <code>.blog-item-wrapper</code> for 7.1). If your custom template uses different classes, <code>isBlogPost()</code> may return false. Inspect the element on a blog post to find the right selector and contact support.</li>
+        <li><strong>Changes to config aren't showing up:</strong> The plugin caches page data in your browser's <code>localStorage</code> to improve performance. If you update your config, test in an <strong>Incognito/Private browsing window</strong> to bypass the cache.</li>
+        <li><strong>Duplicate Article schema on blog posts:</strong> Squarespace injects its own Article schema dynamically. The plugin overwrites it in-place with BlogPosting and uses a MutationObserver as a fallback. If you still see both, check the console for the "Overwrote" or "Removed late-arriving" log messages.</li>
+        <li><strong>About/Contact/Service pages not detected:</strong> The plugin fetches the page title via <code>?format=json-pretty</code>. If this fails (custom template), it falls back to URL slug detection. Use <code>config.pageTypes</code> to manually map these pages.</li>
+        <li><strong>Config not taking effect:</strong> The plugin re-reads <code>window.SchemaConfig</code> each time it runs (on page load and Ajax navigation). Make sure the config script tag is in the Footer Code Injection, not inside a page-specific code injection.</li>
+    </ul>
+
+    <h2>Support</h2>
+    <p>If you run into any issues, please reach out with:</p>
+    <ul>
+        <li>Your site's domain or preview URL</li>
+        <li>The browser you're using</li>
+        <li>A screenshot of the problem and any console errors</li>
+    </ul>
+    <p><strong>Contact:</strong> markseoguy@gmail.com</p>
+
+    <p style="margin-top:3em; color:#888; font-size:0.9em;">&copy; <a href="https://markrecabo.com">Mark Recabo</a> – Dynamic Schema Generator v1.1</p>
+
+    <script>
+        (function () {
+            var output = document.getElementById('configOutput');
+            var copyBtn = document.getElementById('copyBtn');
+
+            function esc(s) {
+                return s.replace(/'/g, "\\'");
+            }
+
+            function val(id) {
+                var el = document.getElementById(id);
+                return el ? el.value.trim() : '';
+            }
+
+            function checked(id) {
+                var el = document.getElementById(id);
+                return el ? el.checked : true;
+            }
+
+            function getRowValues(containerId, inputSel) {
+                var rows = document.querySelectorAll('#' + containerId + ' .repeat-row');
+                var result = [];
+                for (var i = 0; i < rows.length; i++) {
+                    var inputs = rows[i].querySelectorAll(inputSel);
+                    var vals = [];
+                    for (var j = 0; j < inputs.length; j++) {
+                        vals.push(inputs[j].value.trim());
+                    }
+                    if (vals[0]) result.push(vals);
+                }
+                return result;
+            }
+
+            // ── Dynamic row adders ──────────────────────────────────────
+
+            function makeServiceRow() {
+                var div = document.createElement('div');
+                div.className = 'repeat-row svc-row';
+                div.innerHTML =
+                    '<div class="builder-field"><label>Service name</label><input type="text" class="svc-name" placeholder="Web Design"></div>' +
+                    '<div class="builder-field"><label>Description</label><input type="text" class="svc-desc" placeholder="Describe this service."></div>';
+                return div;
+            }
+
+            function makeTeamRow() {
+                var div = document.createElement('div');
+                div.className = 'repeat-row team-row';
+                div.innerHTML =
+                    '<div class="builder-field"><label>Team member name</label><input type="text" class="team-name" placeholder="Jane Doe"></div>' +
+                    '<div class="builder-field"><label>Job title</label><input type="text" class="team-title" placeholder="CEO"></div>' +
+                    '<div class="builder-field" style="display:flex;flex-direction:row;align-items:end;padding-bottom:3px"><button class="btn-remove" type="button" onclick="removeTeamRow(this)">X</button></div>';
+                return div;
+            }
+
+            window.addServiceRow = function () {
+                var container = document.getElementById('svc-container');
+                var row = makeServiceRow();
+                var inputs = row.querySelectorAll('input');
+                for (var i = 0; i < inputs.length; i++) {
+                    inputs[i].addEventListener('input', generateConfig);
+                    inputs[i].addEventListener('change', generateConfig);
+                }
+                container.appendChild(row);
+                generateConfig();
+            };
+
+            window.removeTeamRow = function (btn) {
+                if (document.querySelectorAll('#team-container .team-row').length <= 1) return;
+                var row = btn.closest('.repeat-row');
+                if (row) row.parentNode.removeChild(row);
+                generateConfig();
+            };
+
+            window.addTeamRow = function () {
+                var container = document.getElementById('team-container');
+                var row = makeTeamRow();
+                var inputs = row.querySelectorAll('input');
+                for (var i = 0; i < inputs.length; i++) {
+                    inputs[i].addEventListener('input', generateConfig);
+                    inputs[i].addEventListener('change', generateConfig);
+                }
+                container.appendChild(row);
+                generateConfig();
+            };
+
+            // ── Config generator ────────────────────────────────────────
+
+            function generateConfig() {
+                var lines = [];
+                lines.push('<script>');
+                lines.push('window.SchemaConfig = {');
+
+                var props = [];
+
+                function add(k, v) {
+                    props.push('  ' + k + ': ' + v);
+                }
+
+                // Organization
+                var orgParts = [];
+                var on = val('cfg-orgName');
+                if (on) orgParts.push("    name: '" + esc(on) + "'");
+
+                var ol = val('cfg-orgLogo');
+                if (ol) orgParts.push("    logo: '" + esc(ol) + "'");
+
+                var op = val('cfg-orgPhone');
+                if (op) orgParts.push("    phone: '" + esc(op) + "'");
+
+                var oe = val('cfg-orgEmail');
+                if (oe) orgParts.push("    email: '" + esc(oe) + "'");
+
+                var addrParts = [];
+                var as = val('cfg-addrStreet');
+                var ac = val('cfg-addrCity');
+                var ast = val('cfg-addrState');
+                var az = val('cfg-addrZip');
+                var aco = val('cfg-addrCountry');
+                if (as || ac || ast || az || aco) {
+                    if (as) addrParts.push("      street: '" + esc(as) + "'");
+                    if (ac) addrParts.push("      city: '" + esc(ac) + "'");
+                    if (ast) addrParts.push("      state: '" + esc(ast) + "'");
+                    if (az) addrParts.push("      zip: '" + esc(az) + "'");
+                    if (aco) addrParts.push("      country: '" + esc(aco) + "'");
+                    orgParts.push('    address: {\n' + addrParts.join(',\n') + '\n    }');
+                }
+
+                var sv = val('cfg-social');
+                if (sv) {
+                    var socialArr = sv.split(',').map(function (s) { return "'" + esc(s.trim()) + "'"; }).join(', ');
+                    orgParts.push('    social: [' + socialArr + ']');
+                }
+
+                if (orgParts.length > 0) {
+                    props.push('  organization: {\n' + orgParts.join(',\n') + '\n  }');
+                } else {
+                    props.push('  organization: {\n    name: \'\'\n  }');
+                }
+
+                // Blog slug
+                var bs = val('cfg-blogSlug');
+                if (bs) add('blogSlug', "'" + esc(bs) + "'");
+
+                // Services from dynamic rows
+                var svcRows = getRowValues('svc-container', '.svc-name, .svc-desc');
+                if (svcRows.length > 0) {
+                    var svcArr = [];
+                    for (var i = 0; i < svcRows.length; i++) {
+                        var s = "    { name: '" + esc(svcRows[i][0]) + "'";
+                        if (svcRows[i][1]) s += ", description: '" + esc(svcRows[i][1]) + "'";
+                        s += ' }';
+                        svcArr.push(s);
+                    }
+                    add('services', '[\n' + svcArr.join(',\n') + '\n  ]');
+                }
+
+                // Team from dynamic rows
+                var teamRows = getRowValues('team-container', '.team-name, .team-title');
+                if (teamRows.length > 0) {
+                    var teamArr = [];
+                    for (var i = 0; i < teamRows.length; i++) {
+                        var t = "    { name: '" + esc(teamRows[i][0]) + "'";
+                        if (teamRows[i][1]) t += ", jobTitle: '" + esc(teamRows[i][1]) + "'";
+                        t += ' }';
+                        teamArr.push(t);
+                    }
+                    add('team', '[\n' + teamArr.join(',\n') + '\n  ]');
+                }
+
+                // Toggles (omit if true — defaults are true)
+                if (!checked('cfg-enableOrg')) add('enableOrganization', 'false');
+                if (!checked('cfg-enableWebSite')) add('enableWebSite', 'false');
+                if (!checked('cfg-enableArticle')) add('enableArticle', 'false');
+                if (!checked('cfg-enableBreadcrumb')) add('enableBreadcrumb', 'false');
+                if (!checked('cfg-enableAbout')) add('enableAboutSchema', 'false');
+                if (!checked('cfg-enableContact')) add('enableContactSchema', 'false');
+                if (!checked('cfg-enableService')) add('enableServiceSchema', 'false');
+                if (!checked('cfg-enableTeam')) add('enableTeamSchema', 'false');
+
+                lines.push(props.join(',\n'));
+                lines.push('};');
+                lines.push('</scr' + 'ipt>');
+                output.textContent = lines.join('\n');
+            }
+
+            // ── Attach event listeners to static inputs ─────────────────
+
+            var staticIds = [
+                'cfg-orgName', 'cfg-orgLogo', 'cfg-orgPhone', 'cfg-orgEmail',
+                'cfg-addrStreet', 'cfg-addrCity', 'cfg-addrState', 'cfg-addrZip', 'cfg-addrCountry',
+                'cfg-social', 'cfg-blogSlug',
+                'cfg-enableOrg', 'cfg-enableWebSite', 'cfg-enableArticle', 'cfg-enableBreadcrumb',
+                'cfg-enableAbout', 'cfg-enableContact', 'cfg-enableService', 'cfg-enableTeam'
+            ];
+            for (var i = 0; i < staticIds.length; i++) {
+                var el = document.getElementById(staticIds[i]);
+                if (!el) continue;
+                el.addEventListener('input', generateConfig);
+                el.addEventListener('change', generateConfig);
+            }
+
+            // ── Attach to existing dynamic row inputs ────────────────────
+
+            function attachToContainer(containerId) {
+                var inputs = document.querySelectorAll('#' + containerId + ' input');
+                for (var i = 0; i < inputs.length; i++) {
+                    inputs[i].addEventListener('input', generateConfig);
+                    inputs[i].addEventListener('change', generateConfig);
+                }
+            }
+            attachToContainer('svc-container');
+            attachToContainer('team-container');
+
+            // ── Copy button ─────────────────────────────────────────────
+
+            copyBtn.addEventListener('click', function () {
+                var text = output.textContent;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        copyBtn.textContent = 'Copied!';
+                        copyBtn.classList.add('copied');
+                        setTimeout(function () {
+                            copyBtn.textContent = 'Copy to clipboard';
+                            copyBtn.classList.remove('copied');
+                        }, 2000);
+                    });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    copyBtn.textContent = 'Copied!';
+                    copyBtn.classList.add('copied');
+                    setTimeout(function () {
+                        copyBtn.textContent = 'Copy to clipboard';
+                        copyBtn.classList.remove('copied');
+                    }, 2000);
+                }
+            });
+
+            // Initial render
+            generateConfig();
+        })();
+    </script>
+</body>
+</html>

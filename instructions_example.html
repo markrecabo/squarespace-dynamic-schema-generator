@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Guide – Advanced Related Posts Slider for Squarespace</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            max-width: 820px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #fff;
+        }
+        h1 { font-size: 2rem; margin-bottom: 0.2em; color: #111; }
+        h2 { font-size: 1.5rem; margin-top: 2em; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
+        h3 { font-size: 1.1rem; margin-top: 1.5em; color: #444; }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        .note {
+            background: #fff8e0;
+            border-left: 4px solid #f0c040;
+            padding: 12px 15px;
+            margin: 1em 0;
+            border-radius: 4px;
+        }
+        .step {
+            margin-bottom: 2em;
+        }
+        .step p {
+            margin: 0.4em 0;
+        }
+        ul { padding-left: 1.5em; }
+        .highlight {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 12px 15px;
+            margin: 1em 0;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5em 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #f5f5f5;
+        }
+
+        /* ── Config Builder ─────────────────────────────────────────── */
+        .config-builder {
+            background: #f5f7fa;
+            border: 1px solid #dde2e8;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 1.5em 0;
+        }
+        .config-builder h3 { margin-top: 0; }
+        .builder-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+        }
+        .builder-field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .builder-field label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #444;
+        }
+        .builder-field label small {
+            font-weight: 400;
+            color: #888;
+        }
+        .builder-field input,
+        .builder-field select {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+        .builder-field input:focus,
+        .builder-field select:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 0 2px rgba(33,150,243,0.15);
+        }
+        .builder-field input[type="color"] {
+            padding: 2px;
+            height: 36px;
+            cursor: pointer;
+        }
+        .builder-field input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .builder-field .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .builder-full {
+            grid-column: 1 / -1;
+        }
+        .builder-output {
+            margin-top: 16px;
+        }
+        .builder-output pre {
+            margin: 8px 0 0;
+            position: relative;
+        }
+        .builder-output pre code {
+            white-space: pre-wrap;
+        }
+        .copy-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            background: #2196F3;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #1976D2; }
+        .copy-btn:active { background: #1565C0; }
+        .copy-btn.copied { background: #43A047; }
+        .builder-hint {
+            font-size: 0.78rem;
+            color: #888;
+            margin: 4px 0 0;
+        }
+
+        @media (max-width: 600px) {
+            .builder-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Advanced Related Posts Slider for Squarespace</h1>
+    <p>Thank you for purchasing! This plugin adds a beautiful, touch‑enabled slider to your Squarespace blog posts, showing related or recent posts just above the previous/next navigation. It’s built with SwiperJS and requires only two files to work.</p>
+
+    <div class="note">
+        <strong>Version 1.4.1</strong> | Last updated: June 2026<br>
+        Works with Squarespace 7.1 (all templates). Tested with blog‑basic‑grid and blog‑masonry.
+    </div>
+
+    <h2>What’s in the ZIP</h2>
+    <ul>
+        <li><code>related-posts-slider.js</code> – the core JavaScript plugin</li>
+        <li><code>related-posts-slider.css</code> – the styling (you can customise it later)</li>
+        <li><code>instructions.html</code> – this guide</li>
+    </ul>
+
+    <h2>Installation – Step by Step</h2>
+
+    <div class="step">
+        <h3>1. Upload the files to your Squarespace site</h3>
+        <p>Log in to your Squarespace dashboard and go to:</p>
+        <p><strong>Website</strong> → <strong>Website Tools</strong> → <strong>Custom Files</strong> (scroll down)</p>
+        <p>Click <strong>Add File</strong> and upload <code>related-posts-slider.js</code> and <code>related-posts-slider.css</code>.</p>
+        <p>Squarespace will generate a unique URL for each file. Copy both URLs – you’ll need them in step 2.</p>
+        <div class="highlight">
+            <strong>Example URLs (your actual URLs will look similar):</strong><br>
+            <code>https://static1.squarespace.com/static/abc123/t/xyz789/related-posts-slider.js</code><br>
+            <code>https://static1.squarespace.com/static/abc123/t/xyz789/related-posts-slider.css</code>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>2. Add the code to Footer Code Injection</h3>
+        <p>Go to <strong>Settings</strong> → <strong>Developer Tools</strong> → <strong>Code Injection</strong> → <strong>Footer</strong>.</p>
+        <p>Paste the following, replacing the placeholder URLs with your actual file URLs:</p>
+        <pre><code>&lt;link rel="stylesheet" href="PASTE_YOUR_CSS_URL_HERE"&gt;
+
+&lt;script&gt;
+  window.RelatedPostsConfig = {
+    mode: 'recent',
+    maxPosts: 6
+  };
+&lt;/script&gt;
+
+&lt;script src="PASTE_YOUR_JS_URL_HERE"&gt;&lt;/script&gt;</code></pre>
+        <p><strong>Save</strong> the changes.</p>
+        <p><em>You can remove the middle <code>&lt;script&gt;</code> block if you want the default settings – the slider will still work.</em></p>
+    </div>
+
+    <div class="step">
+        <h3>3. Test the slider</h3>
+        <p>Visit any single blog post on your site. You should see a “Related Posts” heading and a slider right above the previous/next pagination links.</p>
+        <ul>
+            <li>If you don’t see the slider, open your browser’s console (F12) and check for any errors.</li>
+            <li>If you want to use categories mode, make sure your blog posts have categories assigned.</li>
+        </ul>
+    </div>
+
+    <h2>Configuration explained</h2>
+    <p>
+      The plugin reads a few simple settings from a small <code>&lt;script&gt;</code> block you place in the footer.
+      Every option is optional – if you delete the config block entirely, the slider still works with sensible defaults.
+    </p>
+
+    <table>
+      <tr>
+        <th>Option</th>
+        <th>What it does</th>
+        <th>Values / Example</th>
+      </tr>
+      <tr>
+        <td><code>blogSlug</code></td>
+        <td>
+          Leave empty (<code>""</code>) to auto‑detect the blog the current post belongs to.<br><br>
+          If you have <strong>one specific blog</strong> you want to use, set the slug (e.g. <code>"/news"</code>).<br><br>
+          To combine posts from <strong>multiple blog collections</strong>, use an array: <code>["/blog", "/news"]</code>.
+        </td>
+        <td>
+          <code>""</code> (auto‑detect)<br>
+          <code>"/blog-2"</code><br>
+          <code>["/blog", "/news"]</code>
+        </td>
+      </tr>
+      <tr>
+        <td><code>mode</code></td>
+        <td>
+          How posts are chosen.<br>
+          <strong>recent</strong> = most recently published.<br>
+          <strong>categories</strong> = only posts that share at least one category with the current post.
+        </td>
+        <td><code>"recent"</code> or <code>"categories"</code></td>
+      </tr>
+      <tr>
+        <td><code>maxPosts</code></td>
+        <td>Number of posts shown in the slider (max 12).</td>
+        <td><code>6</code></td>
+      </tr>
+      <tr>
+        <td><code>imageFallback</code></td>
+        <td>A custom placeholder image URL when a post has no featured image. Leave empty to use the built‑in placeholder.</td>
+        <td><code>""</code> (default) or <code>"https://…/image.jpg"</code></td>
+      </tr>
+      <tr>
+        <td><code>showCategories</code></td>
+        <td>Display category badges on the post cards (up to 3 per card).</td>
+        <td><code>true</code> or <code>false</code></td>
+      </tr>
+      <tr>
+        <td><code>imageHeight</code></td>
+        <td>Height of the featured image (or the whole card in overlay mode). Accepts any CSS height value.</td>
+        <td><code>"240px"</code>, <code>"300px"</code>, <code>"50%"</code></td>
+      </tr>
+      <tr>
+        <td><code>borderRadius</code></td>
+        <td>Corner roundness of the post cards. Use <code>"0"</code> for sharp edges.</td>
+        <td><code>"12px"</code>, <code>"16px"</code>, <code>"50%"</code></td>
+      </tr>
+      <tr>
+        <td><code>wrapperPadding</code></td>
+        <td>Padding on the outer wrapper. Accepts any CSS padding value. Adjust if the section feels cramped or too spacious.</td>
+        <td><code>"60px 4vw"</code>, <code>"40px 5%"</code></td>
+      </tr>
+      <tr>
+        <td><code>cardStyle</code></td>
+        <td>
+          <strong>stacked</strong> = image on top, text below.<br>
+          <strong>overlay</strong> = full‑bleed image with text and categories overlaid at the bottom (automatically adds a dark gradient for readability).
+        </td>
+        <td><code>"stacked"</code> or <code>"overlay"</code></td>
+      </tr>
+      <tr>
+        <td><code>titleFontSize</code></td>
+        <td>Font size of the post title on each card. Accepts any CSS font‑size value.</td>
+        <td><code>"1.1rem"</code>, <code>"18px"</code>, <code>"1.3em"</code></td>
+      </tr>
+      <tr>
+        <td><code>titleColor</code></td>
+        <td>Color of the post title. Now auto‑detected from your theme for stacked cards, but you can still set it manually to override.</td>
+        <td><code>"#1a1a1a"</code>, <code>"#2c3e50"</code>, <code>"black"</code></td>
+      </tr>
+      <tr>
+        <td><code>categoryPadding</code></td>
+        <td>Padding inside each category badge. Accepts CSS padding shorthand.</td>
+        <td><code>"3px 8px"</code>, <code>"5px 10px"</code></td>
+      </tr>
+      <tr>
+        <td><code>categoryBorderRadius</code></td>
+        <td>Border radius for the category badges. Accepts any CSS border‑radius value.</td>
+        <td><code>"12px"</code>, <code>"20px"</code>, <code>"50%"</code></td>
+      </tr>
+    </table>
+
+    <h2>Config Builder</h2>
+    <p>Adjust the settings below. The config snippet updates in real time — copy and paste it into your Footer Code Injection.</p>
+
+    <div class="config-builder" id="configBuilder">
+      <h3>Settings</h3>
+      <div class="builder-grid">
+
+        <div class="builder-field">
+          <label>Card Style</label>
+          <select id="cfg-cardStyle">
+            <option value="stacked">Stacked (image top, text below)</option>
+            <option value="overlay">Overlay (full‑bleed image)</option>
+          </select>
+        </div>
+
+        <div class="builder-field">
+          <label>Mode</label>
+          <select id="cfg-mode">
+            <option value="recent">Recent posts</option>
+            <option value="categories">Shared categories</option>
+          </select>
+        </div>
+
+        <div class="builder-field">
+          <label>Blog slug <small>(leave blank for auto‑detect)</small></label>
+          <input type="text" id="cfg-blogSlug" placeholder="/blog or /blog,/news">
+          <p class="builder-hint">Separate multiple slugs with a comma.</p>
+        </div>
+
+        <div class="builder-field">
+          <label>Max posts</label>
+          <input type="number" id="cfg-maxPosts" value="6" min="1" max="12">
+        </div>
+
+        <div class="builder-field">
+          <label>Image height</label>
+          <input type="text" id="cfg-imageHeight" value="200px">
+        </div>
+
+        <div class="builder-field">
+          <label>Border radius</label>
+          <input type="text" id="cfg-borderRadius" value="12px">
+        </div>
+
+        <div class="builder-field">
+          <label>Image fallback URL <small>(optional)</small></label>
+          <input type="text" id="cfg-imageFallback" placeholder="https://…">
+        </div>
+
+        <div class="builder-field">
+          <label>Title font size</label>
+          <input type="text" id="cfg-titleFontSize" value="1.1rem">
+        </div>
+
+        <div class="builder-field">
+          <label>Title colour <small>(auto‑detected if unset)</small></label>
+          <input type="color" id="cfg-titleColor" value="#1a1a1a">
+          <p class="builder-hint">Leave as default to use theme auto‑detection.</p>
+        </div>
+
+        <div class="builder-field">
+          <label>Category padding</label>
+          <input type="text" id="cfg-categoryPadding" value="3px 8px">
+        </div>
+
+        <div class="builder-field">
+          <label>Category border radius</label>
+          <input type="text" id="cfg-categoryBorderRadius" value="12px">
+        </div>
+
+        <div class="builder-field">
+          <label>Wrapper padding <small>(CSS padding shorthand)</small></label>
+          <input type="text" id="cfg-wrapperPadding" value="60px 4vw">
+        </div>
+
+        <div class="builder-field">
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfg-showCategories" checked>
+            <label for="cfg-showCategories">Show category badges</label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="builder-output">
+        <strong>Your config — copy this into Footer Code Injection:</strong>
+        <pre><code id="configOutput">&lt;script&gt;
+window.RelatedPostsConfig = {
+  mode: 'recent',
+  maxPosts: 6
+};
+&lt;/script&gt;</code></pre>
+        <button class="copy-btn" id="copyBtn">Copy to clipboard</button>
+      </div>
+    </div>
+
+    <h3>Switching to category‑based mode</h3>
+    <p>Change <code>mode: 'categories'</code> in the config (or use the builder above), then make sure your blog posts have categories (in the post editor, under <strong>Options</strong> → <strong>Categories</strong>). If the current post has no categories, no slider will appear.</p>
+
+    <h2>Theme‑Adaptive Colours (v1.4)</h2>
+    <p>Starting in v1.4, the <strong>stacked</strong> card style automatically inherits your Squarespace theme's colour palette — no manual configuration needed.</p>
+    <ul>
+      <li>The plugin reads Squarespace 7.1’s CSS custom properties (<code>--siteBackgroundColor</code>, <code>--white</code>, <code>--black</code>, etc.) at runtime.</li>
+      <li>The card background adapts to your site’s background colour.</li>
+      <li>All text, category badges, and navigation colours adjust for contrast (dark text on light backgrounds, light text on dark backgrounds).</li>
+      <li>If your theme exposes a dark background, the card shadow deepens automatically for better definition.</li>
+    </ul>
+    <p>You can still override any colour via the config builder or Custom CSS — the auto‑detection only sets defaults.</p>
+
+    <h2>Customising the design further</h2>
+    <p>All visual styling is in <code>related-posts-slider.css</code>. You can edit it directly by downloading the file, making changes, and re‑uploading via <strong>Custom Files</strong>. Alternatively, you can copy the CSS into <strong>Design → Custom CSS</strong> and override rules there. The CSS classes you’ll want to target:</p>
+    <ul>
+        <li><code>.sqs-related-posts-wrapper</code></li>
+        <li><code>.sqs-related-post-card</code></li>
+        <li><code>.sqs-related-post-title</code></li>
+        <li><code>.sqs-related-post-image</code></li>
+        <li><code>.sqs-related-post-date</code></li>
+        <li><code>.sqs-related-post-excerpt</code></li>
+        <li><code>.sqs-related-post-category</code></li>
+        <li><code>.sqs-card-overlay</code> (for overlay cards)</li>
+    </ul>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+        <li><strong>Slider doesn’t appear at all:</strong> Make sure you’re viewing a single blog post (not the main blog grid). The plugin only activates when the <code>#itemPagination</code> element exists, which is unique to individual posts.</li>
+        <li><strong>No images are showing:</strong> Ensure the blog post has a featured image set. The plugin uses the <code>assetUrl</code> from Squarespace’s blog data. If the image still doesn’t appear, try adding a fallback URL in the config.</li>
+        <li><strong>Error about MIME type or “blocked” in console:</strong> This means the uploaded file URLs are incorrect or the file wasn’t uploaded via Squarespace’s <strong>Custom Files</strong>. Verify the URLs and re‑upload if necessary.</li>
+        <li><strong>Duplicate sliders:</strong> Check if you have any other code injection (e.g., in a specific page’s advanced settings) that also loads the plugin. Remove any old versions.</li>
+        <li><strong>Slider appears but empty:</strong> Your blog might have no published posts, or (in categories mode) the current post has no categories in common with any other post.</li>
+        <li><strong>Title text is invisible on classic cards:</strong> The auto‑detection should now handle this. If you still have issues, try a different <code>titleColor</code> in the config builder.</li>
+    </ul>
+
+    <h2>Support</h2>
+    <p>If you run into any issues, please reach out with:</p>
+    <ul>
+        <li>Your site’s domain or preview URL</li>
+        <li>The browser you’re using</li>
+        <li>A screenshot of the problem and any console errors</li>
+    </ul>
+    <p><strong>Contact:</strong> markseoguy@gmail.com</p>
+
+    <h2>License &amp; Terms</h2>
+    <p>This plugin is licensed under a single‑site license. You may use it on one Squarespace website per purchase. Redistribution, resale, or sharing the files with third‑party sites is prohibited. All code is delivered as‑is, with no warranty. Updates are provided at the author’s discretion.</p>
+
+    <p style="margin-top:3em; color:#888; font-size:0.9em;">© <a href="https://markrecabo.com">Mark Recabo</a> – Advanced Related Posts Slider v1.4.1</p>
+
+    <script>
+      (function () {
+        var els = {};
+        var fields = [
+          'cardStyle', 'mode', 'blogSlug', 'maxPosts',
+          'imageHeight', 'borderRadius', 'imageFallback',
+          'titleFontSize', 'titleColor', 'categoryPadding',
+          'categoryBorderRadius', 'wrapperPadding', 'showCategories'
+        ];
+        fields.forEach(function (id) {
+          els[id] = document.getElementById('cfg-' + id);
+        });
+
+        var output = document.getElementById('configOutput');
+        var copyBtn = document.getElementById('copyBtn');
+
+        function isDefault(id) {
+          var el = els[id];
+          if (!el) return true;
+          var defaults = {
+            cardStyle: 'stacked',
+            mode: 'recent',
+            blogSlug: '',
+            maxPosts: '6',
+            imageHeight: '300px',
+            borderRadius: '16px',
+            imageFallback: '',
+            titleFontSize: '1.3rem',
+            titleColor: '#1a1a1a',
+            categoryPadding: '3px 8px',
+            categoryBorderRadius: '12px',
+            wrapperPadding: '60px 4vw',
+            showCategories: true
+          };
+          var raw = el.type === 'checkbox' ? el.checked : el.value;
+          if (id === 'blogSlug') {
+            // empty string is the default
+            return raw === '';
+          }
+          if (id === 'imageFallback') {
+            return raw === '';
+          }
+          return String(raw) === String(defaults[id]);
+        }
+
+        function generateConfig() {
+          var lines = [];
+          lines.push('<script>');
+          lines.push('window.RelatedPostsConfig = {');
+
+          var props = [];
+
+          function add(key, value, quote) {
+            var v = quote !== false ? "'" + value + "'" : value;
+            props.push('  ' + key + ': ' + v);
+          }
+
+          // blogSlug (special: comma-separated → array or single)
+          if (!isDefault('blogSlug')) {
+            var raw = els.blogSlug.value.trim();
+            if (raw) {
+              var parts = raw.split(',').map(function (s) { return "'" + s.trim() + "'"; });
+              if (parts.length > 1) {
+                add('blogSlug', '[' + parts.join(', ') + ']', false);
+              } else {
+                add('blogSlug', parts[0].replace(/'/g, ''), true);
+              }
+            }
+          }
+
+          if (!isDefault('mode')) add('mode', els.mode.value, true);
+          if (!isDefault('maxPosts')) add('maxPosts', els.maxPosts.value, false);
+          if (!isDefault('imageFallback') && els.imageFallback.value.trim()) add('imageFallback', els.imageFallback.value.trim(), true);
+          if (!isDefault('showCategories')) add('showCategories', els.showCategories.checked, false);
+
+          // Appearance overrides (only show when non-default)
+          if (!isDefault('cardStyle')) add('cardStyle', els.cardStyle.value, true);
+          if (!isDefault('imageHeight')) add('imageHeight', els.imageHeight.value, true);
+          if (!isDefault('borderRadius')) add('borderRadius', els.borderRadius.value, true);
+          if (!isDefault('titleFontSize')) add('titleFontSize', els.titleFontSize.value, true);
+          if (!isDefault('titleColor')) add('titleColor', els.titleColor.value, true);
+          if (!isDefault('categoryPadding')) add('categoryPadding', els.categoryPadding.value, true);
+          if (!isDefault('categoryBorderRadius')) add('categoryBorderRadius', els.categoryBorderRadius.value, true);
+          if (!isDefault('wrapperPadding')) add('wrapperPadding', els.wrapperPadding.value, true);
+
+          if (props.length === 0) {
+            // Show minimal block
+            props.push("  mode: 'recent'");
+            props.push('  maxPosts: 6');
+          }
+
+          lines.push(props.join(',\n'));
+          lines.push('};');
+          lines.push('<\/script>');
+          output.textContent = lines.join('\n');
+        }
+
+        // Update on any change
+        fields.forEach(function (id) {
+          var el = els[id];
+          if (!el) return;
+          el.addEventListener('change', generateConfig);
+          el.addEventListener('input', generateConfig);
+        });
+
+        // Copy button
+        copyBtn.addEventListener('click', function () {
+          var text = output.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = 'Copied!';
+              copyBtn.classList.add('copied');
+              setTimeout(function () {
+                copyBtn.textContent = 'Copy to clipboard';
+                copyBtn.classList.remove('copied');
+              }, 2000);
+            });
+          } else {
+            // Fallback
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('copied');
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy to clipboard';
+              copyBtn.classList.remove('copied');
+            }, 2000);
+          }
+        });
+
+        // Initial render
+        generateConfig();
+      })();
+    </script>
+</body>
+</html>
